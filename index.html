@@ -35,11 +35,10 @@ ol{text-align:start;margin:0 0 28px;padding-inline-start:22px}li{margin-bottom:6
 small{display:block;color:var(--mute);font-size:13px}
 [data-k]{border-radius:6px;outline:1px dashed transparent;cursor:text}[data-k]:hover{outline-color:#16a86588}[data-k]:focus{outline:2px solid #16a865}
 /* a see-through layer of the card colour keeps the text readable over the picture */
-main.cardimg{position:relative;background-size:cover;background-position:center}
-main.cardimg::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--card);opacity:.5}
-main.cardimg>*{position:relative}
-main.cardimg dl{background:none;border:1px solid var(--mute)}
-main.cardimg :is(p,dt,small,#pick span){color:var(--ink)}
+dl.cardimg{position:relative;background-size:cover;background-position:center}
+dl.cardimg::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--card);opacity:.5}
+dl.cardimg>*{position:relative}
+dl.cardimg dt{color:var(--ink)}
 body.bgimg{background-size:cover;background-position:center}
 .hid{position:absolute;opacity:0;width:1px;height:1px}
 .btn:has(+.hid:focus-visible){outline:2px solid #16a865}
@@ -69,7 +68,7 @@ button,.btn{display:inline-flex;align-items:center;font:inherit;font-size:13px;m
     <li data-k="l2">Hoàn tất các bước còn lại (nếu có) trong vòng 7 ngày.</li>
     <li data-k="l3">Liên hệ bộ phận hỗ trợ nếu cần giúp đỡ.</li>
   </ol>
-  <small>Bấm vào ảnh hoặc bất kỳ chữ nào (cả tiêu đề các dòng) để sửa — tự lưu trên trình duyệt này. <label class="btn" for="bgfile">Đổi nền ngoài khung</label><input id="bgfile" class="hid" type="file" accept="image/*"> <label class="btn" for="cardfile">Đổi nền trong khung</label><input id="cardfile" class="hid" type="file" accept="image/*"> <button id="rs" type="button">Khôi phục mặc định</button></small>
+  <small>Bấm vào ảnh hoặc bất kỳ chữ nào (cả tiêu đề các dòng) để sửa — tự lưu trên trình duyệt này. <label class="btn" for="bgfile">Đổi nền ngoài khung</label><input id="bgfile" class="hid" type="file" accept="image/*"> <label class="btn" for="cardfile">Đổi ảnh ô thông tin</label><input id="cardfile" class="hid" type="file" accept="image/*"> <button id="rs" type="button">Khôi phục mặc định</button></small>
 </main>
 <script>{
 document.getElementById('day').textContent=new Date().toLocaleDateString('vi-VN');
@@ -95,7 +94,7 @@ const pick=(id,key,max,cb)=>document.getElementById(id).addEventListener('change
 });
 let v=get('img');if(v)show(v);
 v=get('bg');if(v)setBg(v);
-const setCard=u=>{const m=document.querySelector('main');m.style.backgroundImage=`url("${u}")`;m.classList.add('cardimg')};
+const setCard=u=>{const m=document.querySelector('dl');m.style.backgroundImage=`url("${u}")`;m.classList.add('cardimg')};
 v=get('card');if(v)setCard(v);
 pick('cardfile','card',1000,setCard);
 pick('file','img',640,show);
