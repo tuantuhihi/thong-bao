@@ -11,7 +11,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#0f7a4a,#0a2e1f);--card:light-dark(#fff,#12241c);--ink:light-dark(#10261b,#e8f4ee);--mute:light-dark(#4c6358,#9bb5a8);--acc:#ffc93c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* iPhones before iOS 17.5 have no light-dark() */
-@supports not (color:light-dark(red,red)){:root{color-scheme:light;--bg:#0f7a4a;--card:#fff;--ink:#10261b;--mute:#4c6358}dl{background:#eef8f2}}
+@supports not (color:light-dark(red,red)){:root{color-scheme:light;--bg:#0f7a4a;--card:#fff;--ink:#10261b;--mute:#4c6358}.box{background:#eef8f2}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px;overflow-x:clip}
 main{background:var(--card);width:100%;max-width:560px;border-radius:24px;padding:40px 28px;text-align:center;box-shadow:0 20px 60px #0004}
@@ -28,17 +28,22 @@ path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:r
 @media(prefers-reduced-motion:reduce){path{animation:none;stroke-dashoffset:0}}
 h1{font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:800;margin:0 0 12px}
 p{margin:0 0 24px;color:var(--mute)}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;text-align:start;background:light-dark(#eef8f2,#0d1b15);border-radius:14px;padding:18px 20px;margin:0 0 24px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;text-align:start;margin:0}
+.box{background:light-dark(#eef8f2,#0d1b15);border-radius:14px;padding:18px 20px;margin:0 0 24px}
 dt{color:var(--mute)}dd{margin:0;font-weight:600;text-align:end}
 .st{display:inline-block;background:var(--acc);color:#3a2a00;border-radius:99px;padding:2px 12px}
 ol{text-align:start;margin:0 0 28px;padding-inline-start:22px}li{margin-bottom:6px}
 small{display:block;color:var(--mute);font-size:13px}
 [data-k]{border-radius:6px;outline:1px dashed transparent;cursor:text}[data-k]:hover{outline-color:#16a86588}[data-k]:focus{outline:2px solid #16a865}
 /* a see-through layer of the card colour keeps the text readable over the picture */
-dl.cardimg{position:relative;background-size:cover;background-position:center}
-dl.cardimg::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--card);opacity:.5}
-dl.cardimg>*{position:relative}
-dl.cardimg dt{color:var(--ink)}
+#inner{display:none;width:100%;max-height:420px;object-fit:contain;border-radius:10px;margin-bottom:14px}
+[data-pos="0"] #inner{display:block}
+[data-pos="1"],[data-pos="2"] .box{position:relative;background-size:cover;background-position:center}
+[data-pos="1"]::before,[data-pos="2"] .box::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--card);opacity:.5}
+[data-pos="1"]>*,[data-pos="2"] .box>*{position:relative}
+[data-pos="1"] .box{background:none;border:1px solid var(--mute)}
+[data-pos="1"] :is(p,dt,small,#pick span),[data-pos="2"] dt{color:var(--ink)}
+main:not([data-pos]) #pos{display:none}
 body.bgimg{background-size:cover;background-position:center}
 .hid{position:absolute;opacity:0;width:1px;height:1px}
 .btn:has(+.hid:focus-visible){outline:2px solid #16a865}
@@ -55,6 +60,7 @@ button,.btn{display:inline-flex;align-items:center;font:inherit;font-size:13px;m
   </label>
   <h1 data-k="t">Đã được duyệt!</h1>
   <p data-k="m">Chúc mừng! Yêu cầu của bạn đã được xem xét và phê duyệt thành công.</p>
+  <div class="box"><img id="inner" alt="Ảnh trong ô thông tin">
   <dl>
     <dt data-k="h1">Họ và tên</dt><dd data-k="n">Bấm để nhập họ tên</dd>
     <dt data-k="h2">Ngày sinh</dt><dd data-k="b">dd/mm/yyyy</dd>
@@ -63,12 +69,13 @@ button,.btn{display:inline-flex;align-items:center;font:inherit;font-size:13px;m
     <dt data-k="h5">Ngày duyệt</dt><dd id="day" data-k="d"></dd>
     <dt data-k="h6">Trạng thái</dt><dd><span class="st" data-k="s">Đã duyệt</span></dd>
   </dl>
+  </div>
   <ol>
     <li data-k="l1">Kiểm tra email để nhận thông tin chi tiết.</li>
     <li data-k="l2">Hoàn tất các bước còn lại (nếu có) trong vòng 7 ngày.</li>
     <li data-k="l3">Liên hệ bộ phận hỗ trợ nếu cần giúp đỡ.</li>
   </ol>
-  <small>Bấm vào ảnh hoặc bất kỳ chữ nào (cả tiêu đề các dòng) để sửa — tự lưu trên trình duyệt này. <label class="btn" for="bgfile">Đổi nền ngoài khung</label><input id="bgfile" class="hid" type="file" accept="image/*"> <label class="btn" for="cardfile">Đổi ảnh ô thông tin</label><input id="cardfile" class="hid" type="file" accept="image/*"> <button id="rs" type="button">Khôi phục mặc định</button></small>
+  <small>Bấm vào ảnh hoặc bất kỳ chữ nào (cả tiêu đề các dòng) để sửa — tự lưu trên trình duyệt này. <label class="btn" for="bgfile">Đổi nền ngoài khung</label><input id="bgfile" class="hid" type="file" accept="image/*"> <label class="btn" for="cardfile">Đổi ảnh ô thông tin</label><input id="cardfile" class="hid" type="file" accept="image/*"> <button id="pos" type="button">Đổi vị trí ảnh</button> <button id="rs" type="button">Khôi phục mặc định</button></small>
 </main>
 <script>{
 document.getElementById('day').textContent=new Date().toLocaleDateString('vi-VN');
@@ -94,7 +101,12 @@ const pick=(id,key,max,cb)=>document.getElementById(id).addEventListener('change
 });
 let v=get('img');if(v)show(v);
 v=get('bg');if(v)setBg(v);
-const setCard=u=>{const m=document.querySelector('dl');m.style.backgroundImage=`url("${u}")`;m.classList.add('cardimg')};
+// 0: clear picture inside the details box, 1: behind the whole card, 2: behind the details
+const card=document.querySelector('main'),box=document.querySelector('.box'),inner=document.getElementById('inner');
+let cardUrl='',pos=Number(get('pos'))||0;
+const place=()=>{card.dataset.pos=pos;inner.src=cardUrl;card.style.backgroundImage=pos===1?`url("${cardUrl}")`:'';box.style.backgroundImage=pos===2?`url("${cardUrl}")`:''};
+const setCard=u=>{cardUrl=u;place()};
+document.getElementById('pos').addEventListener('click',()=>{pos=(pos+1)%3;place();try{localStorage.setItem(K+'pos',pos)}catch{}});
 v=get('card');if(v)setCard(v);
 pick('cardfile','card',1000,setCard);
 pick('file','img',640,show);
